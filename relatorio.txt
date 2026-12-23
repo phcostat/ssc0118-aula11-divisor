@@ -1,0 +1,77 @@
+Aula 11 – Divisor
+
+Aluno: Pedro Henrique Costa Teixeira
+
+Objetivo do projeto: Implementar e testar um circuito divisor para palavras de 4 bits utilizando blocos elementares de divisão interligados em cascata. O sistema deve aceitar operandos positivos e negativos, apresentar as entradas em displays de 7 segmentos e exibir separadamente o quociente e o resto da divisão, também em displays de 7 segmentos.
+
+Lógica utilizada: O circuito foi desenvolvido de forma modular, empregando como unidade básica o bloco circuitoDivisor, responsável por realizar a operação de divisão bit a bit e propagar os sinais intermediários necessários para os estágios seguintes. Diversas instâncias desse bloco foram conectadas em cascata seguindo o diagrama apresentado na aula teórica, formando uma estrutura semelhante ao algoritmo de divisão binária restauradora. Em cada etapa, o bloco recebe informações do dividendo parcial (BiDiv), do divisor (Bdiv), do acumulador (Adiv) e do sinal de operação (OS), produzindo um bit do quociente (D) e um valor intermediário (BoDiv) utilizado pelo estágio seguinte. Ao final do processamento, os bits do quociente são agrupados e enviados para um display hexadecimal, enquanto os bits remanescentes representam o resto da divisão e são encaminhados para outro display hexadecimal. Os operandos de entrada são mostrados em displays independentes utilizando o bloco desenvolvido na Aula 04 para controle de display de 7 segmentos. Para representar números negativos, foram adicionados indicadores de sinal independentes para o dividendo, divisor e saídas, mantendo a mesma filosofia empregada nas atividades anteriores. A arquitetura modular facilita a reutilização dos blocos desenvolvidos, simplifica a depuração do circuito e permite expandir o projeto para palavras de maior largura sem alterações significativas na metodologia de implementação.
+
+----------------------
+Placa utilizada:
+Placa Pequena (DE0-CV)
+Cyclone V: 5CEBA4F23C7
+----------------------
+
+Inputs:
+
+Sinal		Pino FPGA
+X1		PIN_AB15
+X2		PIN_AA14
+X3		PIN_AA13
+X4		PIN_AB13
+X5 (sinal de X)	PIN_AB12
+Y1		PIN_U13
+Y2		PIN_V13
+Y3		PIN_T13
+Y4		PIN_T12
+Y5 (sinal de Y)	PIN_AA15
+
+------------------------
+
+Outputs:
+
+Display da entrada Y (Dividendo)
+Segmento	Pino FPGA
+A1		PIN_U21
+B1		PIN_V21
+C1		PIN_W22
+D1		PIN_W21
+E1		PIN_Y22
+F1		PIN_Y21
+G1		PIN_AA22
+
+Display do Quociente
+Segmento	Pino FPGA
+A3		PIN_Y19
+B3		PIN_AB17
+C3		PIN_AA10
+D3		PIN_Y14
+E3		PIN_V14
+F3		PIN_AB22
+G3		PIN_AB21
+
+Display do Resto
+Segmento	Pino FPGA
+A5		PIN_U20
+B5		PIN_Y20
+C5		PIN_V20
+D5		PIN_U16
+E5		PIN_U15
+F5		PIN_Y15
+G5		PIN_P9
+
+Display da entrada X (Divisor)
+Segmento	Pino FPGA
+A6		PIN_N9
+B6		PIN_M8
+C6		PIN_T14
+D6		PIN_P14
+E6		PIN_C1
+F6		PIN_C2
+G6		PIN_W19
+
+Indicadores de sinal
+Sinal				Pino FPGA
+G1− (sinal do dividendo)	PIN_U22
+G5− (sinal do resto/saída)	PIN_L1
+G6− (sinal do divisor)		PIN_U1
